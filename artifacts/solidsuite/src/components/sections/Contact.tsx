@@ -1,90 +1,210 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Shield, Zap, Headphones } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Send } from "lucide-react";
+
+const perks = [
+  {
+    icon: Shield,
+    label: "Enterprise-grade security",
+    color: "text-blue-500",
+    bg: "bg-blue-50 dark:bg-blue-900/30",
+  },
+  {
+    icon: Zap,
+    label: "Setup in days, not months",
+    color: "text-blue-500",
+    bg: "bg-blue-50 dark:bg-blue-900/30",
+  },
+  {
+    icon: Headphones,
+    label: "24/7 dedicated support",
+    color: "text-blue-500",
+    bg: "bg-blue-50 dark:bg-blue-900/30",
+  },
+];
+
+const companySizes = [
+  "1-50 employees",
+  "51-200 employees",
+  "201-500 employees",
+  "501-1000 employees",
+  "1000+ employees",
+];
 
 export default function Contact() {
-  return (
-    <section id="contact" className="py-24 bg-background">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
-          
-          <div className="flex-1 w-full max-w-xl">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Ready to upgrade your workplace?</h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Talk to our team to see how Solidsuite can replace your disconnected tools and bring order to your organization.
-            </p>
-            
-            <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shrink-0">1</div>
-                <div>
-                  <h4 className="font-semibold text-lg">Discovery Call</h4>
-                  <p className="text-muted-foreground">We'll discuss your current stack and pain points.</p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shrink-0">2</div>
-                <div>
-                  <h4 className="font-semibold text-lg">Custom Demo</h4>
-                  <p className="text-muted-foreground">See a tailored instance of Solidsuite matching your use case.</p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shrink-0">3</div>
-                <div>
-                  <h4 className="font-semibold text-lg">Migration Plan</h4>
-                  <p className="text-muted-foreground">A clear roadmap to move off legacy tools with zero downtime.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+  const [submitted, setSubmitted] = useState(false);
 
-          <div className="flex-1 w-full max-w-md">
-            <div className="bg-card border border-border rounded-2xl shadow-xl p-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] -translate-y-1/2 translate-x-1/2 rounded-full pointer-events-none"></div>
-              
-              <h3 className="text-2xl font-semibold mb-6">Request a Demo</h3>
-              
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                <div className="space-y-2">
-                  <Label htmlFor="name">Work Email</Label>
-                  <Input id="email" type="email" placeholder="you@company.com" className="bg-background/50 h-12 transition-all focus:bg-background" />
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="first-name">First Name</Label>
-                    <Input id="first-name" placeholder="John" className="bg-background/50 h-12 transition-all focus:bg-background" />
+  return (
+    <section
+      id="contact"
+      className="py-28 bg-[#f4f5f7] dark:bg-[#080b14]"
+    >
+      <div className="container mx-auto px-6 md:px-12 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
+
+          {/* LEFT */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-5
+              text-gray-900 dark:text-white">
+              Ready to Transform<br />Your Workplace?
+            </h2>
+            <p className="text-base text-gray-500 dark:text-gray-400 mb-10 leading-relaxed max-w-sm">
+              Join hundreds of forward-thinking enterprises managing their operations on Solidsuite.
+            </p>
+
+            <ul className="space-y-5">
+              {perks.map((perk) => {
+                const Icon = perk.icon;
+                return (
+                  <li key={perk.label} className="flex items-center gap-4">
+                    <span className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${perk.bg}`}>
+                      <Icon className={`w-5 h-5 ${perk.color}`} />
+                    </span>
+                    <span className="text-gray-700 dark:text-gray-300 font-medium text-base">
+                      {perk.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+
+          {/* RIGHT: Form card */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+          >
+            <div className="bg-white dark:bg-gray-900/80 dark:backdrop-blur-xl
+              border border-gray-200 dark:border-white/10
+              rounded-2xl shadow-[0_4px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_32px_rgba(0,0,0,0.4)]
+              p-8">
+
+              {submitted ? (
+                <div className="py-10 text-center">
+                  <div className="w-14 h-14 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center mx-auto mb-4">
+                    <Shield className="w-7 h-7 text-blue-500" />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="last-name">Last Name</Label>
-                    <Input id="last-name" placeholder="Doe" className="bg-background/50 h-12 transition-all focus:bg-background" />
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Request Received</h3>
+                  <p className="text-gray-500 dark:text-gray-400 text-sm">
+                    Our team will reach out within one business day.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  className="space-y-5"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setSubmitted(true);
+                  }}
+                >
+                  {/* First + Last Name */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="first-name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        First Name
+                      </Label>
+                      <Input
+                        id="first-name"
+                        placeholder="John"
+                        required
+                        className="h-11 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-white/10
+                          text-gray-900 dark:text-white placeholder:text-gray-400
+                          focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="last-name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Last Name
+                      </Label>
+                      <Input
+                        id="last-name"
+                        placeholder="Doe"
+                        required
+                        className="h-11 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-white/10
+                          text-gray-900 dark:text-white placeholder:text-gray-400
+                          focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+                      />
+                    </div>
                   </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="company">Company</Label>
-                  <Input id="company" placeholder="Acme Inc." className="bg-background/50 h-12 transition-all focus:bg-background" />
-                </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="message">How can we help?</Label>
-                  <Textarea id="message" placeholder="Tell us about your current challenges..." className="bg-background/50 min-h-[100px] transition-all focus:bg-background resize-none" />
-                </div>
-                
-                <Button className="w-full h-12 text-md mt-4 group">
-                  Submit Request
-                  <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                
-                <p className="text-xs text-center text-muted-foreground mt-4">
-                  By submitting, you agree to our Terms of Service and Privacy Policy.
-                </p>
-              </form>
+
+                  {/* Work Email */}
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Work Email
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="john@company.com"
+                      required
+                      className="h-11 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-white/10
+                        text-gray-900 dark:text-white placeholder:text-gray-400
+                        focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+                    />
+                  </div>
+
+                  {/* Company Size */}
+                  <div className="space-y-1.5">
+                    <Label htmlFor="company-size" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Company Size
+                    </Label>
+                    <div className="relative">
+                      <select
+                        id="company-size"
+                        defaultValue="1-50 employees"
+                        className="w-full h-11 rounded-md border border-gray-200 dark:border-white/10
+                          bg-gray-50 dark:bg-gray-800
+                          text-gray-900 dark:text-white text-sm
+                          px-3 pr-8 appearance-none cursor-pointer outline-none
+                          focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+                      >
+                        {companySizes.map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                        <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Submit */}
+                  <Button
+                    type="submit"
+                    className="w-full h-11 text-base font-semibold rounded-lg
+                      bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500
+                      text-white shadow-md shadow-blue-500/20
+                      hover:shadow-blue-500/30 hover:scale-[1.01] transition-all"
+                  >
+                    Request Demo
+                  </Button>
+
+                  <p className="text-xs text-center text-gray-400 dark:text-gray-500 leading-relaxed">
+                    By submitting this form, you agree to our{" "}
+                    <span className="underline underline-offset-2 cursor-pointer hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                      Terms of Service
+                    </span>{" "}
+                    and{" "}
+                    <span className="underline underline-offset-2 cursor-pointer hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                      Privacy Policy
+                    </span>.
+                  </p>
+                </form>
+              )}
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>
