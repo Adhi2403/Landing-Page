@@ -193,15 +193,15 @@ export default function ProductsSection() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.35, delay: i * 0.04 }}
-                  whileHover={{ y: -4, boxShadow: `0 20px 40px -8px ${product.glow}` }}
+                  whileHover={{ y: -3, boxShadow: `0 12px 28px -6px rgba(0,0,0,0.08)` }}
                   onClick={() => setSelected(product.id)}
                   className="group relative bg-white dark:bg-gray-900/70 rounded-2xl border border-gray-200
                     dark:border-white/8 p-6 cursor-pointer overflow-hidden
-                    shadow-sm hover:shadow-xl transition-all duration-300"
+                    shadow-sm hover:border-gray-300 dark:hover:border-white/14 transition-all duration-300"
                 >
-                  {/* Glow on hover */}
-                  <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300
-                    bg-gradient-to-br ${product.gradient} opacity-[0.03] rounded-2xl`} />
+                  {/* Subtle background tint on hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                    bg-gray-50/80 dark:bg-white/[0.02] rounded-2xl pointer-events-none" />
 
                   <div className="relative z-10">
                     <div className="flex items-start justify-between mb-4">
@@ -214,8 +214,7 @@ export default function ProductsSection() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary
-                      dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 transition-colors">
                       {product.name}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-2">
