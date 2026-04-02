@@ -1,0 +1,337 @@
+Build a premium, immersive SaaS website for "Solidsuite" (by Solidpro) using Next.js, focused on meaningful UX, storytelling, and interactive product exploration.
+
+---
+
+TECH STACK:
+
+* Next.js (App Router)
+* Tailwind CSS
+* Framer Motion (animations)
+* Optional: GSAP (advanced scroll animations)
+* next-themes (for theme switching)
+
+---
+
+CORE GOAL:
+
+Do NOT build a static landing page.
+
+Build an interactive product experience where:
+
+* Each section communicates clear value
+* Users understand what each module does
+* The system feels connected and meaningful
+* The UI feels premium, modern, and alive
+
+---
+
+THEME SYSTEM (LIGHT + DARK):
+
+Implement a proper theme system:
+
+* Add toggle in Navbar (🌞 / 🌙)
+* Persist theme using localStorage
+
+LIGHT MODE:
+
+* Primary experience
+* Section-based colors (each section feels different)
+* Soft gradients and vibrant accents
+
+DARK MODE:
+
+* Deep navy background (#0B0F1A)
+* Glassmorphism cards (blur + transparency)
+* Neon accents (blue, purple)
+* Strong contrast (avoid washed-out colors)
+
+---
+
+NAVBAR:
+
+* Sticky
+* Logo (Solidsuite)
+* Links: About, Features, Products, Contact
+* Theme toggle
+* CTA: "Book a Demo"
+* Add scroll blur effect
+
+---
+
+HERO SECTION (IMMERSIVE):
+
+* Fullscreen section
+* Background:
+
+  * Animated gradient / particles
+* Foreground:
+
+  * Floating module cards (HRMS, Assets, Helpdesk, Food Voting)
+  * Mouse-based parallax (subtle movement)
+
+Content:
+
+* Heading: "One Suite. Total Workplace Control."
+* Subtext: Unified workplace management
+* CTA: Book a Demo
+
+---
+
+SCROLL STORY (CHAOS → SOLUTION):
+
+Create a transformation sequence:
+
+Step 1:
+
+* Scattered tools (chaos)
+* Background: light red tone
+
+Step 2:
+
+* Overlapping tools (confusion)
+
+Step 3:
+
+* Transition animation (merge)
+
+Step 4:
+
+* Clean unified dashboard
+* Background shifts to green/blue
+
+Goal:
+Visually explain why Solidsuite exists
+
+---
+
+FEATURES SECTION (MEANINGFUL + CREATIVE):
+
+Use zig-zag layout (left-right alternating)
+
+Each feature:
+
+* Icon
+* Title
+* Description
+* Supporting visual or mini UI
+
+Features:
+
+* Unified Dashboard
+* Real-time Insights
+* Modular Architecture
+* Role-based Access
+* Automation & Workflows
+* Scalable Infrastructure
+
+Add:
+
+* Staggered animations
+* Unique accent color per feature
+
+---
+
+MODULE EXPLORER (REBUILT - IMPORTANT):
+
+Replace carousel with meaningful layout:
+
+CENTER:
+
+* Active module card (HRMS, etc.)
+
+LEFT:
+
+* Title
+* Description
+* Key features (3 bullet points)
+
+RIGHT:
+
+* Mini dashboard preview (mock UI)
+
+BOTTOM:
+
+* CTA: "Know More"
+
+Interactions:
+
+* Auto-cycle OR scroll-based switching
+* Smooth transitions between modules
+
+Goal:
+Help users understand each module clearly
+
+---
+
+PRODUCTS SECTION (FOCUS MODE):
+
+* Center-focused layout
+
+Behavior:
+
+* One active card (center)
+* Side cards:
+
+  * Smaller
+  * Slight blur
+
+Each active card shows:
+
+* Title
+* Description
+* Use case (e.g., HR teams, Admins)
+* CTA: "Know More"
+
+Add:
+
+* Hover tilt
+* Glow effect
+* Smooth transitions
+
+Routing:
+
+* Navigate to product pages on click
+
+---
+
+PRODUCT DETAIL PAGES:
+
+Create routes:
+/products/hrms
+/products/asset-management
+/products/helpdesk
+... etc
+
+Each page includes:
+
+* Hero (product-focused)
+* Features (visual + text)
+* UI preview (dashboard mock)
+* Benefits (efficiency, automation, visibility)
+* CTA: Book a Demo
+
+---
+
+SYSTEM SECTION (REPLACED):
+
+Remove abstract circular diagram.
+
+Replace with:
+
+"How Solidsuite Works Together"
+
+Use tab-based scenarios:
+
+* Employee Onboarding
+* Daily Operations
+* Facility Management
+
+When user switches tab:
+
+* Animate flow between modules
+* Show real UI cards interacting
+
+Example:
+HRMS → Asset → Seating → Helpdesk
+
+Goal:
+Explain system value through real workflows
+
+---
+
+INSIDE SOLIDSUITE (INTERACTIVE):
+
+* Tabs:
+  HRMS | Assets | Helpdesk | Food Voting
+
+* Animate transitions between dashboards
+
+---
+
+CTA SECTION:
+
+* Strong visual section
+* Background: bold gradient
+
+Text:
+"Run your entire workplace from one platform"
+
+Button:
+"Book a Demo" (animated)
+
+---
+
+CONTACT SECTION:
+
+* Form:
+  Name, Email, Company, Message
+
+Light mode:
+
+* Clean card
+
+Dark mode:
+
+* Glassmorphism
+
+---
+
+FOOTER:
+
+* Logo
+* Links
+* Products list
+* Social icons
+
+---
+
+ANIMATIONS:
+
+Use Framer Motion / GSAP:
+
+* Scroll-triggered reveals
+* Staggered animations
+* Parallax effects
+* Smooth transitions
+* Page transitions (Next.js)
+
+---
+
+MICRO INTERACTIONS:
+
+* Buttons:
+
+  * Glow + scale on hover
+* Cards:
+
+  * Tilt + dynamic shadow
+* Inputs:
+
+  * Animated focus
+
+---
+
+PERFORMANCE:
+
+* Optimize animations
+* Lazy load heavy sections
+* Use Next.js Image optimization
+
+---
+
+FINAL GOAL:
+
+The website should feel:
+
+* Interactive
+* Meaningful
+* Visually rich
+* Enterprise-grade
+
+Each section must answer:
+
+* What does this do?
+* Why should I care?
+* How does it help me?
+
+Avoid decorative UI. Focus on clarity, storytelling, and product experience.
