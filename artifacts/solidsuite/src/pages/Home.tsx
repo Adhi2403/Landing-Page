@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
-import ScrollStory from "@/components/sections/ScrollStory";
+import WorkplaceLifecycle from "@/components/sections/WorkplaceLifecycle";
 import Features from "@/components/sections/Features";
 import ModuleExplorer from "@/components/sections/ModuleExplorer";
 import ProductsSection from "@/components/sections/ProductsSection";
@@ -16,7 +16,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <ScrollStory />
+        <WorkplaceLifecycle />
         <Features />
         <ModuleExplorer />
         <ProductsSection />

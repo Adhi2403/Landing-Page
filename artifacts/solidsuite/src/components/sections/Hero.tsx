@@ -243,13 +243,13 @@ export default function Hero() {
               className="text-5xl md:text-6xl lg:text-[64px] xl:text-7xl font-bold tracking-tight leading-[1.08] mb-6
                 text-gray-900 dark:text-white"
             >
-              One Suite.<br />
+              Where Your<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600
                 dark:from-blue-400 dark:to-purple-400">
-                Total Workplace
+                Workplace
               </span>
               <br />
-              Control.
+              Comes Together.
             </motion.h1>
 
             {/* Subtext */}
@@ -259,7 +259,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.35 }}
               className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-10 max-w-md"
             >
-              Manage people, assets, operations, and workflows — all in one unified platform designed for the modern enterprise.
+              Manage employees, spaces, assets, and operations in one connected system.
             </motion.p>
 
             {/* CTAs */}

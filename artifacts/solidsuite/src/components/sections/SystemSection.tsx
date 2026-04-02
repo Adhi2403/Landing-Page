@@ -194,10 +194,10 @@ export default function SystemSection() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white">
-            How it all connects.
+            How Everything Works Together.
           </h2>
           <p className="text-gray-500 dark:text-gray-400 text-lg">
-            The real power isn't in individual modules — it's in the automated workflows between them.
+            Workplace operations are interconnected. Solidsuite brings everything together.
           </p>
         </motion.div>
 
