@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, TrendingDown, Users, Monitor, Ticket, Utensils } from "lucide-react";
 
@@ -261,7 +261,7 @@ function FoodContent() {
   );
 }
 
-const contentMap: Record<string, JSX.Element> = {
+const contentMap: Record<string, ReactNode> = {
   hrms: <HRMSContent />,
   assets: <AssetsContent />,
   helpdesk: <HelpdeskContent />,

@@ -1,0 +1,4 @@
+@source "../**/*.{ts,tsx}";
+@source "../../../solidsuite/src/**/*.{ts,tsx}";
+
+@import "../../../solidsuite/src/index.css";

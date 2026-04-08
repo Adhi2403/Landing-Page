@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Headset, Timer, Tags, Users } from "lucide-react";
+import { Headset, Timer, Tags, Workflow } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Helpdesk() {
