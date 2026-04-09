@@ -1,127 +1,124 @@
 import { motion } from "framer-motion";
 import { LayoutDashboard, Zap, Blocks, Lock, Workflow, Server } from "lucide-react";
+import { SectionBadge } from "@/components/ui/section-badge";
+import { SectionShell } from "@/components/sections/SectionShell";
+import { cardReveal, staggerCards } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const features = [
   {
     title: "Unified Dashboard",
-    description: "See your entire organization at a glance. Cross-module reporting means HR data, IT assets, and facility requests live in one coherent view.",
-    icon: <LayoutDashboard size={24} />,
-    color: "text-blue-500",
-    bg: "bg-blue-500/10",
-    border: "border-blue-500/20",
-    align: "left"
+    description:
+      "See your entire organization at a glance. Cross-module reporting means HR data, IT assets, and facility requests live in one coherent view.",
+    icon: LayoutDashboard,
+    accent: "text-primary",
+    iconBg: "bg-primary/10",
+    iconBorder: "border-primary/20",
   },
   {
     title: "Real-time Insights",
-    description: "Stop waiting for end-of-month reports. Get live data on employee sentiment, asset depreciation, and ticket resolution times.",
-    icon: <Zap size={24} />,
-    color: "text-amber-500",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/20",
-    align: "right"
+    description:
+      "Stop waiting for end-of-month reports. Get live data on employee sentiment, asset depreciation, and ticket resolution times.",
+    icon: Zap,
+    accent: "text-chart-4",
+    iconBg: "bg-chart-4/10",
+    iconBorder: "border-chart-4/20",
   },
   {
     title: "Modular Architecture",
-    description: "Start with what you need, turn on more modules as you grow. Everything is pre-integrated and shares the same foundational data.",
-    icon: <Blocks size={24} />,
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/20",
-    align: "left"
+    description:
+      "Start with what you need, turn on more modules as you grow. Everything is pre-integrated and shares the same foundational data.",
+    icon: Blocks,
+    accent: "text-chart-2",
+    iconBg: "bg-chart-2/10",
+    iconBorder: "border-chart-2/20",
   },
   {
     title: "Role-based Access",
-    description: "Enterprise-grade permissions. Give your CTO god-mode, HR admins their slice, and employees a focused portal with zero noise.",
-    icon: <Lock size={24} />,
-    color: "text-purple-500",
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/20",
-    align: "right"
+    description:
+      "Enterprise-grade permissions. Give your CTO god-mode, HR admins their slice, and employees a focused portal with zero noise.",
+    icon: Lock,
+    accent: "text-accent",
+    iconBg: "bg-accent/10",
+    iconBorder: "border-accent/20",
   },
   {
     title: "Automation & Workflows",
-    description: "When HR marks a new hire, IT automatically gets a ticket to provision a laptop, and facilities allocates a desk. True cross-department automation.",
-    icon: <Workflow size={24} />,
-    color: "text-rose-500",
-    bg: "bg-rose-500/10",
-    border: "border-rose-500/20",
-    align: "left"
+    description:
+      "When HR marks a new hire, IT automatically gets a ticket to provision a laptop, and facilities allocates a desk. True cross-department automation.",
+    icon: Workflow,
+    accent: "text-chart-5",
+    iconBg: "bg-chart-5/10",
+    iconBorder: "border-chart-5/20",
   },
   {
     title: "Scalable Infrastructure",
-    description: "Built on a resilient microservices architecture. Whether you have 50 employees or 50,000, Solidsuite never breaks a sweat.",
-    icon: <Server size={24} />,
-    color: "text-indigo-500",
-    bg: "bg-indigo-500/10",
-    border: "border-indigo-500/20",
-    align: "right"
-  }
+    description:
+      "Built on a resilient microservices architecture. Whether you have 50 employees or 50,000, Solidsuite never breaks a sweat.",
+    icon: Server,
+    accent: "text-chart-3",
+    iconBg: "bg-chart-3/10",
+    iconBorder: "border-chart-3/20",
+  },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-sm font-semibold tracking-wider text-primary uppercase mb-3">Enterprise Grade</h2>
-          <h3 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Designed for scale. Built for speed.</h3>
-          <p className="text-lg text-muted-foreground">Every detail considered. Solidsuite replaces your fragmented tools with a singular, high-performance platform.</p>
-        </div>
+    <SectionShell id="features" variant="elevated" showGrid>
+      <div className="container mx-auto px-6 md:px-12">
+        <motion.div
+          className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <SectionBadge className="mb-3">Features</SectionBadge>
+          <h3 className="mb-6 text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+            Designed for scale. Built for speed.
+          </h3>
+          <p className="text-lg text-muted-foreground">
+            Every detail considered. Solidsuite replaces your fragmented tools with a singular, high-performance platform.
+          </p>
+        </motion.div>
 
-        <div className="space-y-24 md:space-y-32">
-          {features.map((feature, idx) => (
-            <div key={idx} className={`flex flex-col ${feature.align === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-12 lg:gap-20`}>
-              
-              <div className="flex-1 w-full">
-                <motion.div
-                  initial={{ opacity: 0, x: feature.align === 'left' ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
+        <motion.div
+          className="grid gap-6 sm:grid-cols-2 lg:gap-8"
+          variants={staggerCards(0.08, 0.05)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+        >
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <motion.div
+                key={feature.title}
+                variants={cardReveal}
+                whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
+                className={cn(
+                  "flex flex-col rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm",
+                  "dark:border-border/80 dark:bg-card/60 dark:shadow-none",
+                  "transition-shadow duration-300 hover:shadow-lg dark:hover:shadow-lg"
+                )}
+              >
+                <div
+                  className={cn(
+                    "mb-5 flex h-12 w-12 items-center justify-center rounded-xl border",
+                    feature.iconBg,
+                    feature.accent,
+                    feature.iconBorder
+                  )}
                 >
-                  <div className={`w-12 h-12 rounded-xl ${feature.bg} ${feature.color} flex items-center justify-center mb-6 border ${feature.border}`}>
-                    {feature.icon}
-                  </div>
-                  <h4 className="text-2xl md:text-3xl font-bold mb-4">{feature.title}</h4>
-                  <p className="text-lg text-muted-foreground leading-relaxed">{feature.description}</p>
-                </motion.div>
-              </div>
-              
-              <div className="flex-1 w-full">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-                  className={`aspect-video rounded-2xl bg-card border ${feature.border} shadow-xl relative overflow-hidden flex items-center justify-center p-6`}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-background to-muted/50 z-0"></div>
-                  
-                  {/* Abstract mock UI representation */}
-                  <div className="relative z-10 w-full h-full flex flex-col gap-4">
-                    <div className="flex justify-between items-center pb-4 border-b border-border">
-                      <div className="h-4 w-32 bg-muted rounded"></div>
-                      <div className={`h-6 w-16 rounded-full ${feature.bg}`}></div>
-                    </div>
-                    <div className="flex-1 flex gap-4">
-                      <div className="w-1/3 flex flex-col gap-2">
-                        <div className="h-16 rounded border border-border bg-background"></div>
-                        <div className="h-16 rounded border border-border bg-background"></div>
-                      </div>
-                      <div className="w-2/3 rounded border border-border bg-background flex items-end p-4 gap-2">
-                         {[40, 70, 30, 80, 50].map((h, i) => (
-                           <div key={i} className={`flex-1 rounded-t ${feature.bg} opacity-80`} style={{ height: `${h}%` }}></div>
-                         ))}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-
-            </div>
-          ))}
-        </div>
+                  <Icon className="h-6 w-6" strokeWidth={2} />
+                </div>
+                <h4 className="mb-3 text-xl font-bold text-foreground md:text-2xl">{feature.title}</h4>
+                <p className="flex-1 text-base leading-relaxed text-muted-foreground">{feature.description}</p>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
-    </section>
+    </SectionShell>
   );
 }

@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, TrendingDown, Users, Monitor, Ticket, Utensils } from "lucide-react";
+import { SectionShell } from "@/components/sections/SectionShell";
+import { SectionBadge } from "@/components/ui/section-badge";
 
 /* ─── HRMS Data ─── */
 const hrmsStats = [
@@ -272,80 +274,79 @@ export default function DashboardPreviews() {
   const [activeDash, setActiveDash] = useState(dashboards[0].id);
 
   return (
-    <section className="py-28 bg-gray-50 dark:bg-[#070a12]">
+    <SectionShell id="dashboard-previews" variant="muted" showGrid>
       <div className="container mx-auto px-6 md:px-12">
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white">
-            Inside the Command Center
-          </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
-            Real interfaces. Real data. Every module purpose-built for speed and clarity.
-          </p>
-        </motion.div>
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <motion.div
+            className="order-1"
+            initial={{ opacity: 0, y: 48, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <SectionBadge className="mb-3">Platform</SectionBadge>
+            <h2 className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              Inside the Command Center
+            </h2>
+            <p className="mb-8 max-w-xl text-lg text-muted-foreground">
+              Real interfaces. Real data. Every module purpose-built for speed and clarity.
+            </p>
 
-        {/* Tab switcher */}
-        <div className="flex justify-center gap-2 mb-8 flex-wrap">
-          {dashboards.map(dash => {
-            const Icon = dash.icon;
-            return (
-              <button
-                key={dash.id}
-                onClick={() => setActiveDash(dash.id)}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeDash === dash.id
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
-                    : "bg-white dark:bg-gray-900/60 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {dash.name}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Dashboard frame */}
-        <div className="max-w-6xl mx-auto rounded-2xl border border-gray-200 dark:border-white/10
-          bg-gray-100 dark:bg-gray-950 shadow-2xl overflow-hidden">
-          {/* Browser chrome */}
-          <div className="h-11 border-b border-gray-200 dark:border-white/8 bg-white dark:bg-gray-900/80
-            flex items-center px-4 gap-3 shrink-0">
-            <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-red-400/70" />
-              <div className="w-3 h-3 rounded-full bg-yellow-400/70" />
-              <div className="w-3 h-3 rounded-full bg-green-400/70" />
+            <div className="flex flex-wrap gap-2">
+              {dashboards.map((dash) => {
+                const Icon = dash.icon;
+                return (
+                  <button
+                    key={dash.id}
+                    type="button"
+                    onClick={() => setActiveDash(dash.id)}
+                    className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all ${
+                      activeDash === dash.id
+                        ? "bg-primary text-primary-foreground shadow-md"
+                        : "border border-border bg-card text-muted-foreground hover:bg-muted/60 dark:bg-card/60"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {dash.name}
+                  </button>
+                );
+              })}
             </div>
-            <div className="flex-1 flex justify-center">
-              <div className="h-6 w-56 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10
-                rounded px-3 flex items-center text-xs text-gray-400">
-                app.solidsuite.com/{activeDash}
+          </motion.div>
+
+          <div className="order-2 min-w-0">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl dark:bg-card/70 dark:shadow-2xl">
+              <div className="flex h-11 shrink-0 items-center gap-3 border-b border-border bg-muted/30 px-4 dark:bg-muted/20">
+                <div className="flex gap-1.5">
+                  <div className="h-3 w-3 rounded-full bg-red-400/70" />
+                  <div className="h-3 w-3 rounded-full bg-yellow-400/70" />
+                  <div className="h-3 w-3 rounded-full bg-green-400/70" />
+                </div>
+                <div className="flex flex-1 justify-center">
+                  <div className="flex h-6 w-56 items-center rounded border border-border bg-muted px-3 text-xs text-muted-foreground">
+                    app.solidsuite.com/{activeDash}
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative min-h-[460px] bg-muted/20 p-5 dark:bg-muted/10">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeDash}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="h-full"
+                  >
+                    {contentMap[activeDash]}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
-
-          {/* Content */}
-          <div className="p-5 min-h-[460px] relative">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeDash}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="h-full"
-              >
-                {contentMap[activeDash]}
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }

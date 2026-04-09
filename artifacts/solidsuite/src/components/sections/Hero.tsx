@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
-import { ArrowRight, Users, Package, UserCheck, Utensils, Headphones, Zap } from "lucide-react";
+import { ArrowRight, Users, Package, UserCheck, Utensils, Headphones, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const modules = [
@@ -15,10 +15,10 @@ const modules = [
     x: "8%",
     y: "4%",
     rotate: -3,
-    floatY: [0, -10, 0],
-    floatDuration: 3.8,
+    floatY: [0, -4, 0],
+    floatDuration: 5.2,
     floatDelay: 0,
-    parallax: { x: -18, y: -14 },
+    parallax: { x: -7, y: -5 },
   },
   {
     id: "assets",
@@ -29,12 +29,12 @@ const modules = [
     bg: "bg-purple-50 dark:bg-purple-900/30",
     glow: "rgba(168,85,247,0.35)",
     x: "50%",
-    y: "0%",
+    y: "1%",
     rotate: 2,
-    floatY: [0, -8, 2, 0],
-    floatDuration: 4.5,
+    floatY: [0, -4, 1, 0],
+    floatDuration: 5.6,
     floatDelay: 0.8,
-    parallax: { x: 14, y: -20 },
+    parallax: { x: 6, y: -7 },
   },
   {
     id: "visitor",
@@ -45,12 +45,12 @@ const modules = [
     bg: "bg-teal-50 dark:bg-teal-900/30",
     glow: "rgba(20,184,166,0.35)",
     x: "28%",
-    y: "38%",
+    y: "36%",
     rotate: -1,
-    floatY: [0, -6, 0],
-    floatDuration: 3.2,
+    floatY: [0, -3, 0],
+    floatDuration: 4.8,
     floatDelay: 1.4,
-    parallax: { x: -10, y: 10 },
+    parallax: { x: -4, y: 4 },
   },
   {
     id: "food",
@@ -61,12 +61,12 @@ const modules = [
     bg: "bg-orange-50 dark:bg-orange-900/30",
     glow: "rgba(249,115,22,0.35)",
     x: "4%",
-    y: "64%",
+    y: "66%",
     rotate: 2,
-    floatY: [0, -12, 0],
-    floatDuration: 5.1,
+    floatY: [0, -4, 0],
+    floatDuration: 6,
     floatDelay: 0.4,
-    parallax: { x: -22, y: 16 },
+    parallax: { x: -7, y: 6 },
   },
   {
     id: "helpdesk",
@@ -77,12 +77,12 @@ const modules = [
     bg: "bg-green-50 dark:bg-green-900/30",
     glow: "rgba(34,197,94,0.35)",
     x: "50%",
-    y: "60%",
+    y: "61%",
     rotate: -2,
-    floatY: [0, -9, 1, 0],
-    floatDuration: 4.2,
+    floatY: [0, -4, 1, 0],
+    floatDuration: 5.4,
     floatDelay: 1.8,
-    parallax: { x: 18, y: 20 },
+    parallax: { x: 7, y: 7 },
   },
 ];
 
@@ -97,7 +97,7 @@ function ModuleCard({ mod, mousePos }: { mod: typeof modules[0]; mousePos: { x: 
 
   return (
     <motion.div
-      className="absolute cursor-pointer"
+      className="absolute z-30 cursor-pointer"
       style={{ left: mod.x, top: mod.y }}
       initial={{ opacity: 0, scale: 0.7, y: 30, rotate: mod.rotate }}
       animate={{
@@ -120,10 +120,10 @@ function ModuleCard({ mod, mousePos }: { mod: typeof modules[0]; mousePos: { x: 
         },
       }}
       whileHover={{
-        scale: 1.08,
+        scale: 1.05,
         rotate: 0,
         zIndex: 20,
-        boxShadow: `0 12px 40px ${mod.glow}`,
+        boxShadow: `0 10px 30px ${mod.glow}`,
       }}
       whileTap={{ scale: 0.96 }}
       onClick={handleClick}
@@ -144,20 +144,20 @@ function ModuleCard({ mod, mousePos }: { mod: typeof modules[0]; mousePos: { x: 
 
       <div
         className="flex items-center gap-3 px-4 py-3 rounded-2xl select-none
-          bg-white/92 dark:bg-gray-900/85
+          bg-white dark:bg-gray-900
           border border-white dark:border-white/12
-          shadow-[0_4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.45)]
-          backdrop-blur-sm w-52 transition-shadow duration-300"
+          shadow-[0_3px_14px_rgba(0,0,0,0.07)] dark:shadow-[0_3px_14px_rgba(0,0,0,0.35)]
+          backdrop-blur-sm w-auto min-w-[210px] max-w-[320px] transition-shadow duration-300"
         style={{ rotate: `${mod.rotate}deg` }}
       >
         <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${mod.bg}`}>
           <Icon className={`w-5 h-5 ${mod.color}`} />
         </div>
         <div>
-          <p className="text-sm font-semibold text-gray-900 dark:text-white leading-none mb-0.5">
+          <p className="mb-0.5 whitespace-nowrap text-sm font-semibold leading-none text-gray-900 dark:text-white">
             {mod.label}
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 leading-none">
+          <p className="whitespace-nowrap text-xs leading-none text-gray-500 dark:text-gray-400">
             {mod.sub}
           </p>
         </div>
@@ -220,21 +220,6 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col justify-center py-20 lg:py-0"
           >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-2 mb-7 w-fit"
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-                bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/10
-                backdrop-blur-sm text-sm font-medium text-gray-700 dark:text-gray-300 shadow-sm">
-                <Zap className="w-3.5 h-3.5 text-blue-500" />
-                Powered by Solidpro
-              </span>
-            </motion.div>
-
             {/* Heading */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -271,12 +256,13 @@ export default function Hero() {
             >
               <Button
                 size="lg"
-                className="rounded-full px-7 h-12 text-base font-semibold bg-blue-600 hover:bg-blue-700
-                  dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-lg shadow-blue-500/25
-                  hover:shadow-blue-500/40 hover:scale-[1.02] transition-all group"
+                className="rounded-full border-0 px-7 h-12 text-base font-semibold shadow-none
+                  bg-[#17479E] text-white hover:bg-[#1F5BC7] hover:text-white
+                  dark:bg-white dark:text-[#242529] dark:hover:bg-white/90
+                  hover:scale-[1.02] transition-all group"
               >
                 Book a Demo
-                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </Button>
               <Button
                 size="lg"
@@ -311,40 +297,40 @@ export default function Hero() {
           </motion.div>
 
           {/* RIGHT: Interactive floating cards */}
-          <div className="relative h-[480px] lg:h-[600px] hidden md:block">
+          <div className="relative hidden h-[500px] lg:h-[590px] md:block">
             {modules.map((mod) => (
               <ModuleCard key={mod.id} mod={mod} mousePos={mousePos} />
             ))}
 
             {/* Dashed connector lines */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+            <svg className="absolute inset-0 z-0 h-full w-full pointer-events-none" aria-hidden="true">
               <defs>
                 <marker id="dot" markerWidth="4" markerHeight="4" refX="2" refY="2">
-                  <circle cx="2" cy="2" r="1.5" fill="currentColor" className="text-gray-300 dark:text-gray-600" />
+                  <circle cx="2" cy="2" r="1.5" fill="currentColor" className="text-gray-300 dark:text-gray-500/70" />
                 </marker>
               </defs>
-              <line x1="18%" y1="12%" x2="54%" y2="8%" stroke="currentColor" strokeWidth="1"
-                strokeDasharray="5 4" className="text-gray-300 dark:text-gray-700" markerEnd="url(#dot)" />
-              <line x1="54%" y1="8%" x2="36%" y2="46%" stroke="currentColor" strokeWidth="1"
-                strokeDasharray="5 4" className="text-gray-300 dark:text-gray-700" markerEnd="url(#dot)" />
-              <line x1="36%" y1="46%" x2="12%" y2="72%" stroke="currentColor" strokeWidth="1"
-                strokeDasharray="5 4" className="text-gray-300 dark:text-gray-700" markerEnd="url(#dot)" />
-              <line x1="36%" y1="46%" x2="54%" y2="68%" stroke="currentColor" strokeWidth="1"
-                strokeDasharray="5 4" className="text-gray-300 dark:text-gray-700" markerEnd="url(#dot)" />
+              <line x1="26%" y1="12.5%" x2="58%" y2="10%" stroke="currentColor" strokeWidth="1"
+                strokeDasharray="4 4" className="text-gray-300 dark:text-gray-600/60" markerEnd="url(#dot)" />
+              <line x1="58%" y1="10%" x2="40%" y2="42%" stroke="currentColor" strokeWidth="1"
+                strokeDasharray="4 4" className="text-gray-300 dark:text-gray-600/60" markerEnd="url(#dot)" />
+              <line x1="40%" y1="42%" x2="20%" y2="73%" stroke="currentColor" strokeWidth="1"
+                strokeDasharray="4 4" className="text-gray-300 dark:text-gray-600/60" markerEnd="url(#dot)" />
+              <line x1="40%" y1="42%" x2="58%" y2="68%" stroke="currentColor" strokeWidth="1"
+                strokeDasharray="4 4" className="text-gray-300 dark:text-gray-600/60" markerEnd="url(#dot)" />
             </svg>
 
-            {/* Hint label */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2 }}
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-gray-400 dark:text-gray-600 whitespace-nowrap"
-            >
-              Click any module to explore
-            </motion.p>
           </div>
         </div>
       </div>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 1.1 }}
+        className="pointer-events-none absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-1 text-gray-500 dark:text-gray-500 md:flex"
+      >
+        <span className="text-xs font-semibold tracking-[0.2em]">SCROLL</span>
+        <ChevronDown className="h-4 w-4" />
+      </motion.div>
     </section>
   );
 }

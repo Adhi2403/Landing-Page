@@ -6,6 +6,7 @@ import {
   Calendar, LayoutGrid, Key, Store, FolderKanban, ArrowRight, X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SectionBadge } from "@/components/ui/section-badge";
 
 const products = [
   // People
@@ -153,10 +154,7 @@ export default function ProductsSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block text-xs font-semibold tracking-widest text-primary uppercase mb-3
-            px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-            Our Products
-          </span>
+          <SectionBadge className="mb-3">Our Products</SectionBadge>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-5
             text-gray-900 dark:text-white">
             Everything your enterprise needs.

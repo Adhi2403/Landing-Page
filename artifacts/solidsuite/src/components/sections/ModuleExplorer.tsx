@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
+import { SectionBadge } from "@/components/ui/section-badge";
+import { SectionShell } from "@/components/sections/SectionShell";
 import {
-  Users, Package, Headphones, Utensils, Calendar,
+  Users, Package, Headphones, Utensils, Calendar, Store, Key,
   LayoutGrid, UserCheck, FolderKanban, ArrowRight,
   Clock, Zap, Target,
 } from "lucide-react";
@@ -102,6 +105,70 @@ const modules = [
       ],
     },
     path: "/products/helpdesk",
+  },
+  {
+    id: "vendor",
+    name: "Vendor Management",
+    tagline: "Control every supplier touchpoint",
+    icon: Store,
+    color: "from-emerald-500 to-teal-500",
+    textColor: "text-emerald-600 dark:text-emerald-400",
+    bgLight: "bg-emerald-50 dark:bg-emerald-900/30",
+    borderColor: "border-emerald-200 dark:border-emerald-800/40",
+    fitIn: "Midday — Work Execution",
+    fitIcon: Zap,
+    what: "Manage contracts, purchase orders, invoices, and vendor performance from one control center. Keep procurement predictable and transparent.",
+    bullets: [
+      "Centralized contracts & renewal reminders",
+      "Invoice workflows with approval tracking",
+      "Vendor scorecards & SLA performance",
+    ],
+    preview: {
+      type: "vendor",
+      stats: [
+        { label: "Active Vendors", value: "86" },
+        { label: "Open PO", value: "21" },
+        { label: "Expiring Contracts", value: "7" },
+      ],
+      list: [
+        { name: "CloudServe Ltd.", dept: "Contract renews in 21 days", status: "Review", color: "bg-emerald-500" },
+        { name: "Northwind Supplies", dept: "PO-1048 · Awaiting approval", status: "Pending", color: "bg-orange-500" },
+        { name: "ByteWave Systems", dept: "SLA 99.8% · Q2", status: "Healthy", color: "bg-teal-500" },
+      ],
+    },
+    path: "/products/vendor-management",
+  },
+  {
+    id: "license",
+    name: "License Management",
+    tagline: "Optimize software spend",
+    icon: Key,
+    color: "from-rose-500 to-pink-500",
+    textColor: "text-rose-600 dark:text-rose-400",
+    bgLight: "bg-rose-50 dark:bg-rose-900/30",
+    borderColor: "border-rose-200 dark:border-rose-800/40",
+    fitIn: "End of Day — Insights",
+    fitIcon: Target,
+    what: "Track software licenses, renewals, and usage trends in one place. Prevent overbuying while staying compliant across teams.",
+    bullets: [
+      "Renewal alerts before expiry dates",
+      "Usage insights by department & tool",
+      "Compliance-ready software audit trail",
+    ],
+    preview: {
+      type: "license",
+      stats: [
+        { label: "Active Licenses", value: "1,932" },
+        { label: "Unused Seats", value: "143" },
+        { label: "Renewals This Month", value: "12" },
+      ],
+      list: [
+        { name: "Adobe Creative Cloud", dept: "120 seats · 18 unused", status: "Optimize", color: "bg-rose-500" },
+        { name: "Atlassian Suite", dept: "340 seats · Renews in 14 days", status: "Renew", color: "bg-pink-500" },
+        { name: "Slack Enterprise", dept: "620 seats · Fully utilized", status: "Healthy", color: "bg-green-500" },
+      ],
+    },
+    path: "/products/license-store",
   },
   {
     id: "meetings",
@@ -324,7 +391,7 @@ export default function ModuleExplorer() {
   }, []);
 
   return (
-    <section className="py-24 bg-white dark:bg-[#0B0F1A]">
+    <SectionShell id="products" variant="default" showGrid>
       <div className="container mx-auto px-6 md:px-12">
         {/* Header */}
         <motion.div
@@ -334,14 +401,11 @@ export default function ModuleExplorer() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase mb-3
-            px-3 py-1 rounded-full bg-gray-100 dark:bg-white/8 text-gray-500 dark:text-gray-400">
-            Module Explorer
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-5 text-gray-900 dark:text-white">
+          <SectionBadge className="mb-3">Products</SectionBadge>
+          <h2 className="mt-4 mb-5 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Every module, a purpose.
           </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-lg">
+          <p className="text-lg text-muted-foreground">
             Each tool fits a real moment in your workday. See exactly what it does and where it lives.
           </p>
         </motion.div>
@@ -357,7 +421,7 @@ export default function ModuleExplorer() {
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
                   activeIdx === idx
                     ? `${mod.bgLight} ${mod.textColor} ${mod.borderColor} shadow-sm`
-                    : "bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-white/8 hover:bg-gray-100 dark:hover:bg-white/10"
+                    : "border-border bg-muted/40 text-muted-foreground hover:bg-muted/60 dark:bg-muted/20 dark:hover:bg-muted/30"
                 }`}
               >
                 <ModIcon className="w-3.5 h-3.5" />
@@ -368,8 +432,7 @@ export default function ModuleExplorer() {
         </div>
 
         {/* Main card */}
-        <div className="max-w-6xl mx-auto rounded-3xl border border-gray-200 dark:border-white/8
-          bg-white dark:bg-gray-900/60 shadow-xl overflow-hidden">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-lg dark:bg-card/70 dark:shadow-xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -380,7 +443,7 @@ export default function ModuleExplorer() {
               className="flex flex-col lg:flex-row min-h-[480px]"
             >
               {/* LEFT: Content */}
-              <div className="w-full lg:w-5/12 p-8 md:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gray-100 dark:border-white/8">
+              <div className="flex w-full flex-col justify-between border-b border-border p-8 md:p-10 lg:w-5/12 lg:border-b-0 lg:border-r">
                 <div>
                   {/* Where it fits */}
                   <div className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 ${active.bgLight} ${active.textColor}`}>
@@ -393,19 +456,19 @@ export default function ModuleExplorer() {
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${active.bgLight}`}>
                       <Icon className={`w-5 h-5 ${active.textColor}`} />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{active.name}</h3>
+                    <h3 className="text-2xl font-bold text-foreground">{active.name}</h3>
                   </div>
 
                   {/* Tagline */}
                   <p className={`text-lg font-semibold mb-4 ${active.textColor}`}>"{active.tagline}"</p>
 
                   {/* What it does */}
-                  <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">{active.what}</p>
+                  <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{active.what}</p>
 
                   {/* Bullets */}
                   <ul className="space-y-2.5">
                     {active.bullets.map((b, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/90">
                         <div className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-gradient-to-br ${active.color}`} />
                         {b}
                       </li>
@@ -413,29 +476,28 @@ export default function ModuleExplorer() {
                   </ul>
                 </div>
 
-                <div className="pt-6 border-t border-gray-100 dark:border-white/8 mt-6">
-                  <button className={`flex items-center gap-1.5 text-sm font-medium ${active.textColor} group`}>
+                <div className="mt-6 border-t border-border pt-6">
+                  <Link href={active.path} className={`group flex items-center gap-1.5 text-sm font-medium ${active.textColor}`}>
                     Explore {active.name}
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
               {/* RIGHT: Mini UI Preview */}
-              <div className="w-full lg:w-7/12 bg-gray-50 dark:bg-gray-900/30 relative overflow-hidden flex items-center justify-center p-8">
+              <div className="relative flex w-full items-center justify-center overflow-hidden bg-muted/30 p-8 lg:w-7/12 dark:bg-muted/15">
                 {/* Background gradient */}
                 <div className={`absolute top-0 right-0 w-72 h-72 rounded-full bg-gradient-to-br ${active.color}
                   opacity-[0.08] blur-[80px] pointer-events-none`} />
 
                 <div className="w-full max-w-lg z-10">
                   {/* Browser chrome */}
-                  <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900
-                    shadow-xl overflow-hidden">
-                    <div className="flex items-center gap-1.5 px-4 py-3 border-b border-gray-100 dark:border-white/8 bg-gray-50 dark:bg-gray-800/50">
+                  <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl dark:bg-card/80">
+                    <div className="flex items-center gap-1.5 border-b border-border bg-muted/40 px-4 py-3 dark:bg-muted/25">
                       <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
                       <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                       <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                      <div className="flex-1 mx-3 h-5 bg-gray-100 dark:bg-white/8 rounded text-[10px] text-gray-400 flex items-center px-2">
+                      <div className="mx-3 flex h-5 flex-1 items-center rounded bg-muted px-2 text-[10px] text-muted-foreground">
                         solidsuite.app / {active.id}
                       </div>
                     </div>
@@ -459,6 +521,6 @@ export default function ModuleExplorer() {
           </AnimatePresence>
         </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }

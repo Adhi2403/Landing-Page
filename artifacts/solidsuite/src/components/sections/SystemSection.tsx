@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SectionBadge } from "@/components/ui/section-badge";
+import { SectionShell } from "@/components/sections/SectionShell";
 import {
   Users, MonitorSmartphone, Headphones, LayoutGrid, Calendar,
   FolderKanban, UserCheck, ArrowRight, CheckCircle2
@@ -183,77 +185,84 @@ export default function SystemSection() {
   }, [activeTab, active.steps.length]);
 
   return (
-    <section className="py-28 bg-white dark:bg-[#0B0F1A] border-y border-gray-100 dark:border-white/5">
+    <SectionShell id="how-it-works" variant="elevated" showGrid>
       <div className="container mx-auto px-6 md:px-12">
-        {/* Header */}
-        <motion.div
-          className="text-center max-w-2xl mx-auto mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white">
-            How Everything Works Together.
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-lg">
-            Workplace operations are interconnected. Solidsuite brings everything together.
-          </p>
-        </motion.div>
+        <div className="space-y-10">
+          <div className="space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <SectionBadge className="mb-3">How it works</SectionBadge>
+              <h2 className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+                How Everything Works Together.
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Workplace operations are interconnected. Solidsuite brings everything together.
+              </p>
+            </motion.div>
 
-        {/* Scenario tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {scenarios.map(s => {
-            const Icon = s.icon;
-            const isActive = activeTab === s.id;
-            return (
-              <button
-                key={s.id}
-                onClick={() => setActiveTab(s.id)}
-                className={`flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-medium border transition-all ${
-                  isActive
-                    ? `${s.bg} ${s.color} ${s.border} shadow-sm`
-                    : "bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-gray-400 border-gray-200 dark:border-white/8 hover:bg-gray-100 dark:hover:bg-white/10"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {s.title}
-              </button>
-            );
-          })}
-        </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35 }}
-            className="max-w-5xl mx-auto"
-          >
-            {/* Scenario label */}
-            <div className="text-center mb-8">
-              <p className="text-sm text-gray-400 dark:text-gray-500">{active.subtitle}</p>
+            <div className="flex flex-wrap gap-3">
+              {scenarios.map((s) => {
+                const Icon = s.icon;
+                const isActive = activeTab === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setActiveTab(s.id)}
+                    className={`flex items-center gap-2.5 rounded-xl border px-5 py-2.5 text-sm font-medium transition-all ${
+                      isActive
+                        ? `${s.bg} ${s.color} ${s.border} shadow-sm`
+                        : "border-border bg-muted/30 text-muted-foreground hover:bg-muted/50"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {s.title}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Flow steps */}
-            <div className="relative">
-              {/* Connecting track */}
-              <div className="absolute top-10 left-0 right-0 h-0.5 bg-gray-100 dark:bg-white/5 hidden lg:block" />
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={activeTab}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="text-sm text-muted-foreground"
+              >
+                {active.subtitle}
+              </motion.p>
+            </AnimatePresence>
+          </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="max-w-none"
+            >
+              <div className="relative">
+                <div className="absolute left-0 right-0 top-2 z-0 hidden h-0.5 bg-border lg:block" />
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
                 {active.steps.map((step, idx) => {
                   const Icon = step.icon;
                   const isVisible = idx <= activeStep;
                   const isCurrent = idx === activeStep;
 
                   return (
-                    <div key={idx} className="flex flex-col items-center lg:items-stretch">
+                    <div key={idx} className="relative z-10 flex flex-col items-center lg:items-stretch">
                       {/* Mobile arrow */}
                       {idx > 0 && (
                         <div className="lg:hidden flex justify-center my-2">
-                          <ArrowRight className="w-4 h-4 text-gray-300 dark:text-gray-700 rotate-90" />
+                          <ArrowRight className="h-4 w-4 rotate-90 text-border" />
                         </div>
                       )}
 
@@ -263,13 +272,13 @@ export default function SystemSection() {
                           initial={{ scale: 0 }}
                           animate={isVisible ? { scale: 1 } : { scale: 0 }}
                           transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center
+                          className={`flex h-5 w-5 items-center justify-center rounded-full border-2
                             ${isVisible
-                              ? "bg-white dark:bg-gray-900 border-blue-500"
-                              : "bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700"
+                              ? "border-primary bg-card"
+                              : "border-border bg-muted"
                             }`}
                         >
-                          {isVisible && <CheckCircle2 className="w-3 h-3 text-blue-500" />}
+                          {isVisible && <CheckCircle2 className="h-3 w-3 text-primary" />}
                         </motion.div>
                       </div>
 
@@ -280,8 +289,8 @@ export default function SystemSection() {
                         transition={{ duration: 0.45, delay: idx * 0.05 }}
                         className={`flex-1 rounded-2xl border p-5 transition-all duration-300 ${
                           isVisible
-                            ? `bg-white dark:bg-gray-900/80 ${step.border} shadow-md ${isCurrent ? "ring-2 ring-blue-500/30" : ""}`
-                            : "bg-gray-50 dark:bg-gray-900/30 border-gray-100 dark:border-white/5"
+                            ? `border-border bg-card shadow-sm dark:bg-card/80 dark:shadow-none ${isCurrent ? "ring-2 ring-primary/25" : ""}`
+                            : "border-border/50 bg-muted/30"
                         }`}
                       >
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center mb-4 ${step.bg}`}>
@@ -291,10 +300,10 @@ export default function SystemSection() {
                         <div className={`text-[10px] font-bold uppercase tracking-widest mb-1.5 ${step.color}`}>
                           {step.module}
                         </div>
-                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2 leading-snug">
+                        <p className="mb-2 text-sm font-semibold leading-snug text-foreground">
                           {step.action}
                         </p>
-                        <p className="text-[11px] text-gray-400 dark:text-gray-500 mb-2.5 leading-relaxed">
+                        <p className="mb-2.5 text-[11px] leading-relaxed text-muted-foreground">
                           {step.detail}
                         </p>
                         <div className={`text-[10px] px-2 py-1 rounded-md ${step.bg} ${step.color} font-medium`}>
@@ -317,8 +326,7 @@ export default function SystemSection() {
               >
                 <button
                   onClick={() => setActiveStep(0)}
-                  className="text-sm text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300
-                    font-medium flex items-center gap-1.5 transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/90"
                 >
                   Replay flow
                 </button>
@@ -326,7 +334,8 @@ export default function SystemSection() {
             )}
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
