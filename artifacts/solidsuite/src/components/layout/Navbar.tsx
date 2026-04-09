@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../theme-provider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,7 +8,25 @@ import { cn } from "@/lib/utils";
 const SCROLL_TOP_SHOW = 80;
 const SCROLL_DELTA = 6;
 
+const HOME_NAV_ITEMS = [
+  { id: "about", label: "About", href: "#about" },
+  { id: "security", label: "Security", href: "#security" },
+  { id: "features", label: "Features", href: "#features" },
+  { id: "products", label: "Products", href: "#products" },
+  { id: "dashboard-previews", label: "Platform", href: "#dashboard-previews" },
+  { id: "how-it-works", label: "How it works", href: "#how-it-works" },
+];
+
+const PRODUCT_NAV_ITEMS = [
+  { id: "key-features", label: "Features", href: "#key-features" },
+  { id: "workflow", label: "Workflow", href: "#workflow" },
+  { id: "ecosystem-integration", label: "Integration", href: "#ecosystem-integration" },
+  { id: "benefits", label: "Benefits", href: "#benefits" },
+  { id: "get-started", label: "Get Started", href: "#get-started" },
+];
+
 export default function Navbar() {
+  const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,20 +35,24 @@ export default function Navbar() {
   const lastScrollY = useRef(0);
   const mobileMenuOpenRef = useRef(false);
   mobileMenuOpenRef.current = mobileMenuOpen;
+  const isProductPage = location.startsWith("/products/");
+  const navItems = isProductPage ? PRODUCT_NAV_ITEMS : HOME_NAV_ITEMS;
+  const ctaHref = isProductPage ? "#get-started" : "#contact";
+  const ctaLabel = isProductPage ? "Get Started" : "Contact us";
 
   useEffect(() => {
-    const sectionIds = ["about", "security", "features", "products", "how-it-works", "contact"];
+    const sectionIds = navItems.map((item) => item.id);
     let rafId = 0;
 
     const updateActiveSection = () => {
       const navHeight = 100;
       const viewportTop = navHeight;
       const viewportBottom = window.innerHeight;
-      const aboutEl = document.getElementById("about");
+      const firstSectionEl = document.getElementById(sectionIds[0] ?? "");
 
-      if (aboutEl) {
-        const aboutTop = aboutEl.getBoundingClientRect().top;
-        if (aboutTop > navHeight + 24) {
+      if (firstSectionEl) {
+        const firstTop = firstSectionEl.getBoundingClientRect().top;
+        if (firstTop > navHeight + 24) {
           setActiveSection((prev) => (prev === "" ? prev : ""));
           return;
         }
@@ -91,7 +113,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
     };
-  }, []);
+  }, [navItems]);
 
   const linkBase =
     "rounded-full px-3 py-1.5 text-sm font-medium transition-colors outline-none " +
@@ -101,7 +123,7 @@ export default function Navbar() {
     cn(
       linkBase,
       activeSection === id
-        ? "bg-[#17479E]/12 text-[#17479E] dark:bg-white/12 dark:text-white"
+        ? "bg-slate-900/[0.06] text-[#17479E] font-medium dark:bg-white/10 dark:text-[#8FB5FF]"
         : "text-slate-600 hover:bg-slate-900/[0.06] hover:text-slate-900 dark:text-white/75 dark:hover:bg-white/8 dark:hover:text-white"
     );
 
@@ -143,10 +165,10 @@ export default function Navbar() {
         navVisible ? "translate-y-0" : "-translate-y-[calc(100%+12px)]"
       )}
     >
-      <div className="mx-auto max-w-6xl px-4 pt-4 md:px-6 md:pt-5">
+      <div className="mx-auto max-w-6xl px-2 pt-4 md:px-4 md:pt-5">
         <div
           className={cn(
-            "grid w-full min-w-0 grid-cols-2 items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-4 py-2 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-md transition-shadow duration-300 md:grid-cols-[1fr_auto_1fr] md:px-6 dark:border-white/10 dark:bg-[radial-gradient(80%_140%_at_50%_50%,rgba(92,78,174,0.2)_0%,rgba(42,50,105,0.14)_35%,rgba(20,26,58,0)_70%),linear-gradient(90deg,#0b1433_0%,#101b3f_45%,#0b1433_100%)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.24)] dark:backdrop-blur-none",
+            "grid w-full min-w-0 grid-cols-2 items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3 py-2 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-md transition-shadow duration-300 md:grid-cols-[auto_auto_auto] md:justify-between md:px-4 dark:border-white/10 dark:bg-[radial-gradient(80%_140%_at_50%_50%,rgba(92,78,174,0.2)_0%,rgba(42,50,105,0.14)_35%,rgba(20,26,58,0)_70%),linear-gradient(90deg,#0b1433_0%,#101b3f_45%,#0b1433_100%)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.24)] dark:backdrop-blur-none",
             isScrolled &&
               "shadow-[0_14px_44px_rgba(15,23,42,0.1)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.35)]"
           )}
@@ -165,22 +187,11 @@ export default function Navbar() {
           </Link>
 
           <nav className="hidden min-w-0 items-center justify-self-center gap-2 md:col-start-2 md:row-start-1 md:flex">
-            <a href="#about" className={navLinkClass("about")}>
-              About
-            </a>
-            <a href="#security" className={navLinkClass("security")}>
-              Security
-            </a>
-            <a href="#features" className={navLinkClass("features")}>
-              Features
-            </a>
-
-            <a href="#products" className={navLinkClass("products")}>
-              Products
-            </a>
-            <a href="#how-it-works" className={navLinkClass("how-it-works")}>
-              How it works
-            </a>
+            {navItems.map((item) => (
+              <a key={item.id} href={item.href} className={navLinkClass(item.id)}>
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <div className="col-start-2 flex shrink-0 items-center justify-end gap-2 md:col-start-3 md:justify-self-end">
@@ -194,10 +205,10 @@ export default function Navbar() {
             </button>
 
             <a
-              href="#contact"
+              href={ctaHref}
               className="hidden items-center gap-2 rounded-full bg-[#17479E] py-1.5 pl-5 pr-1.5 text-sm font-medium text-white transition-colors hover:bg-[#1F5BC7] md:inline-flex dark:bg-white dark:text-[#242529] dark:hover:bg-white/90"
             >
-              Contact us
+              {ctaLabel}
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 dark:bg-[#ececee]">
                 <ArrowUpRight className="h-4 w-4 text-white dark:text-[#242529]" strokeWidth={2.25} />
               </span>
@@ -224,47 +235,22 @@ export default function Navbar() {
               className="mt-2 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xl dark:border-white/10 dark:bg-[#242529] md:hidden"
             >
               <nav className="flex flex-col gap-1">
+                {navItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(navLinkClass(item.id), "flex justify-center py-2.5 text-base")}
+                  >
+                    {item.label}
+                  </a>
+                ))}
                 <a
-                  href="#about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(navLinkClass("about"), "flex justify-center py-2.5 text-base")}
-                >
-                  About
-                </a>
-                <a
-                  href="#security"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(navLinkClass("security"), "flex justify-center py-2.5 text-base")}
-                >
-                  Security
-                </a>
-                <a
-                  href="#features"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(navLinkClass("features"), "flex justify-center py-2.5 text-base")}
-                >
-                  Features
-                </a>
-                <a
-                  href="#products"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(navLinkClass("products"), "flex justify-center py-2.5 text-base")}
-                >
-                  Products
-                </a>
-                <a
-                  href="#how-it-works"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(navLinkClass("how-it-works"), "flex justify-center py-2.5 text-base")}
-                >
-                  How it works
-                </a>
-                <a
-                  href="#contact"
+                  href={ctaHref}
                   onClick={() => setMobileMenuOpen(false)}
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#17479E] py-3 pl-6 pr-2 text-base font-medium text-white dark:bg-white dark:text-[#242529]"
                 >
-                  Contact us
+                  {ctaLabel}
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 dark:bg-[#ececee]">
                     <ArrowUpRight className="h-4 w-4 text-white dark:text-[#242529]" strokeWidth={2.25} />
                   </span>

@@ -8,7 +8,7 @@ function SectionBadge({ className, children, ...props }: SectionBadgeProps) {
   return (
     <span
       className={cn(
-        "relative inline-block px-3.5 py-1.5 text-xs font-semibold tracking-wider text-foreground",
+        "relative inline-block px-3.5 py-1.5 text-[14px] font-semibold tracking-wider text-foreground",
         className
       )}
       {...props}

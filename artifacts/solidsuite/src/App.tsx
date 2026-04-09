@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 
 import Home from "@/pages/Home";
-import ProductUnderConstruction from "@/pages/products/ProductUnderConstruction";
+import ProductPageRoute from "@/pages/products/ProductPageRoute";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -16,35 +16,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/products/hrms">
-        <ProductUnderConstruction title="HRMS" />
-      </Route>
-      <Route path="/products/visitor-management">
-        <ProductUnderConstruction title="Visitor Management" />
-      </Route>
-      <Route path="/products/seating-arrangement">
-        <ProductUnderConstruction title="Seating Arrangement" />
-      </Route>
-      <Route path="/products/meeting-room">
-        <ProductUnderConstruction title="Meeting Room Booking" />
-      </Route>
-      <Route path="/products/helpdesk">
-        <ProductUnderConstruction title="Helpdesk" />
-      </Route>
-      <Route path="/products/asset-management">
-        <ProductUnderConstruction title="Asset Management" />
-      </Route>
-      <Route path="/products/vendor-management">
-        <ProductUnderConstruction title="Vendor Management" />
-      </Route>
-      <Route path="/products/license-store">
-        <ProductUnderConstruction title="License Management" />
-      </Route>
-      <Route path="/products/project-management">
-        <ProductUnderConstruction title="Project Management" />
-      </Route>
-      <Route path="/products/food-voting">
-        <ProductUnderConstruction title="Food Voting" />
+      <Route path="/products/:slug">
+        {(params) => <ProductPageRoute slug={params.slug} />}
       </Route>
       <Route component={NotFound} />
     </Switch>
