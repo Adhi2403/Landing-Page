@@ -1,11 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
-const FoodVoting = dynamic(() => import("@solidsuite/pages/products/FoodVoting"), {
-  ssr: false,
-});
+import ProductPageRoute from "@solidsuite/pages/products/ProductPageRoute";
 
 export default function FoodVotingPage() {
-  return <FoodVoting />;
+  return <ProductPageRoute slug="food-voting" />;
 }

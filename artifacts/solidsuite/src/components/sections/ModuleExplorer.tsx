@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "wouter";
+// @ts-ignore
+import Link from "next/link";
+import type { ProductPageData } from "@/components/products/types";
 import { SectionBadge } from "@/components/ui/section-badge";
 import { SectionShell } from "@/components/sections/SectionShell";
 import {
@@ -40,10 +42,9 @@ const modules = [
         { name: "Priya Nair", dept: "Finance", status: "On Leave", color: "bg-orange-500" },
       ],
     },
-    path: "/products/hrms",
   },
   {
-    id: "assets",
+    id: "asset-management",
     name: "Asset Management",
     tagline: "Equip your workforce",
     icon: Package,
@@ -72,7 +73,6 @@ const modules = [
         { name: "Logitech MX Keys", dept: "AST-2047", status: "In Repair", color: "bg-orange-500" },
       ],
     },
-    path: "/products/asset-management",
   },
   {
     id: "helpdesk",
@@ -104,10 +104,9 @@ const modules = [
         { name: "VPN setup for new hire", dept: "#2091 · IT", status: "Resolved", color: "bg-green-500" },
       ],
     },
-    path: "/products/helpdesk",
   },
   {
-    id: "vendor",
+    id: "vendor-management",
     name: "Vendor Management",
     tagline: "Control every supplier touchpoint",
     icon: Store,
@@ -136,10 +135,9 @@ const modules = [
         { name: "ByteWave Systems", dept: "SLA 99.8% · Q2", status: "Healthy", color: "bg-teal-500" },
       ],
     },
-    path: "/products/vendor-management",
   },
   {
-    id: "license",
+    id: "license-store",
     name: "License Management",
     tagline: "Optimize software spend",
     icon: Key,
@@ -168,10 +166,9 @@ const modules = [
         { name: "Slack Enterprise", dept: "620 seats · Fully utilized", status: "Healthy", color: "bg-green-500" },
       ],
     },
-    path: "/products/license-store",
   },
   {
-    id: "meetings",
+    id: "meeting-room",
     name: "Meeting Room",
     tagline: "Space when you need it",
     icon: Calendar,
@@ -200,10 +197,9 @@ const modules = [
         { name: "Training Room · Floor 2", dept: "All day · 30 seats", status: "Booked", color: "bg-violet-500" },
       ],
     },
-    path: "/products/meeting-room",
   },
   {
-    id: "seating",
+    id: "seating-arrangement",
     name: "Seating Arrangement",
     tagline: "A place for everyone",
     icon: LayoutGrid,
@@ -232,10 +228,9 @@ const modules = [
         { name: "Floor 2 · Open Zone", dept: "Hot desks · 40 desks", status: "55% full", color: "bg-green-500" },
       ],
     },
-    path: "/products/seating-arrangement",
   },
   {
-    id: "visitor",
+    id: "visitor-management",
     name: "Visitor Management",
     tagline: "Secure from day one",
     icon: UserCheck,
@@ -264,10 +259,9 @@ const modules = [
         { name: "Leo Chen", dept: "Vendor · CloudOps", status: "Expected 3PM", color: "bg-gray-400" },
       ],
     },
-    path: "/products/visitor-management",
   },
   {
-    id: "food",
+    id: "food-voting",
     name: "Food Voting",
     tagline: "Keep the team energized",
     icon: Utensils,
@@ -296,10 +290,9 @@ const modules = [
         { name: "Grilled Salmon", dept: "29 votes · Gluten-free", status: "Trending", color: "bg-pink-400" },
       ],
     },
-    path: "/products/food-voting",
   },
   {
-    id: "projects",
+    id: "project-management",
     name: "Project Management",
     tagline: "Close the loop on work",
     icon: FolderKanban,
@@ -328,11 +321,28 @@ const modules = [
         { name: "Vendor Onboarding", dept: "12/12 tasks · Done", status: "Complete", color: "bg-green-500" },
       ],
     },
-    path: "/products/project-management",
   },
-];
+] as const satisfies ReadonlyArray<{
+  id: ProductPageData["slug"];
+  name: string;
+  tagline: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  textColor: string;
+  bgLight: string;
+  borderColor: string;
+  fitIn: string;
+  fitIcon: React.ComponentType<{ className?: string }>;
+  what: string;
+  bullets: readonly string[];
+  preview: {
+    type: string;
+    stats: readonly { label: string; value: string }[];
+    list: readonly { name: string; dept: string; status: string; color: string }[];
+  };
+}>;
 
-function ModulePreview({ mod }: { mod: typeof modules[0] }) {
+function ModulePreview({ mod }: { mod: (typeof modules)[number] }) {
   const { preview } = mod;
   return (
     <div className="w-full h-full flex flex-col gap-3 p-1">
@@ -477,7 +487,7 @@ export default function ModuleExplorer() {
                 </div>
 
                 <div className="mt-6 border-t border-border pt-6">
-                  <Link href={active.path} className={`group flex items-center gap-1.5 text-sm font-medium ${active.textColor}`}>
+                  <Link href={`/products/${active.id}`} className={`group flex items-center gap-1.5 text-sm font-medium ${active.textColor}`}>
                     Explore {active.name}
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </Link>

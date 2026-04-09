@@ -1,3 +1,5 @@
+"use client";
+
 import ProductPage from "@/components/products/ProductPage";
 import { getProductBySlug } from "@/content/products";
 import NotFound from "@/pages/not-found";

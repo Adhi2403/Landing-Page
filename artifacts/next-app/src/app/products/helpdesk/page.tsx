@@ -1,11 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
-const Helpdesk = dynamic(() => import("@solidsuite/pages/products/Helpdesk"), {
-  ssr: false,
-});
+import ProductPageRoute from "@solidsuite/pages/products/ProductPageRoute";
 
 export default function HelpdeskPage() {
-  return <Helpdesk />;
+  return <ProductPageRoute slug="helpdesk" />;
 }

@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import { motion } from "framer-motion";
 
 export default function Footer() {
@@ -89,9 +88,9 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 {productLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                    <a href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
                       {link.label}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "wouter";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "../theme-provider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,7 +27,8 @@ const PRODUCT_NAV_ITEMS = [
 ];
 
 export default function Navbar() {
-  const [location] = useLocation();
+  const location = usePathname();
+  const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -39,6 +41,10 @@ export default function Navbar() {
   const navItems = isProductPage ? PRODUCT_NAV_ITEMS : HOME_NAV_ITEMS;
   const ctaHref = isProductPage ? "#get-started" : "#contact";
   const ctaLabel = isProductPage ? "Get Started" : "Contact us";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const sectionIds = navItems.map((item) => item.id);
@@ -201,7 +207,13 @@ export default function Navbar() {
               className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 md:h-10 md:w-10"
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+              {!mounted ? (
+                <Moon className="h-[18px] w-[18px]" />
+              ) : theme === "dark" ? (
+                <Sun className="h-[18px] w-[18px]" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" />
+              )}
             </button>
 
             <a

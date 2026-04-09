@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Construction, CalendarDays } from "lucide-react";
-import { Link } from "wouter";
+import Link from "next/link";
 
 type ProductUnderConstructionProps = {
   title: string;
@@ -70,7 +70,7 @@ export default function ProductUnderConstruction({ title }: ProductUnderConstruc
 
                 <div className="mt-5">
                   <Button asChild variant="outline" className="rounded-full">
-                    <Link href="/#products">Back to products</Link>
+                    <a href="/#products">Back to products</a>
                   </Button>
                 </div>
               </div>

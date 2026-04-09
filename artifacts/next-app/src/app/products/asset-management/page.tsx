@@ -1,12 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
-const AssetManagement = dynamic(
-  () => import("@solidsuite/pages/products/AssetManagement"),
-  { ssr: false },
-);
+import ProductPageRoute from "@solidsuite/pages/products/ProductPageRoute";
 
 export default function AssetManagementPage() {
-  return <AssetManagement />;
+  return <ProductPageRoute slug="asset-management" />;
 }

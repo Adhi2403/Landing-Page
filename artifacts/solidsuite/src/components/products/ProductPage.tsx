@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "wouter";
+// @ts-ignore-next-line
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import Navbar from "@/components/layout/Navbar";
